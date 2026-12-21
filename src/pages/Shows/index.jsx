@@ -29,6 +29,7 @@ const localAliases = {
     'HSBC Arena': 'Farmasi Arena',
     'Jeunesse Arena': 'Farmasi Arena',
     'Teatro Odisseia': 'Agyto',
+    'Allianz Parque': 'Nubank Parque',
 };
 
 function normalizeBanda(banda) {
@@ -62,6 +63,10 @@ const bandas = Object.keys(byBanda).sort((a, b) => {
     return diff !== 0 ? diff : a.localeCompare(b, 'pt');
 });
 const locais = Object.keys(byLocal).sort((a, b) => byLocal[b].length - byLocal[a].length);
+
+// Every name a grouped local is searchable by: its current name plus its old names
+const localNomes = Object.fromEntries(locais.map(local => [local, [local]]));
+Object.entries(localAliases).forEach(([antigo, atual]) => localNomes[atual]?.push(antigo));
 const mostSeenBanda = Object.entries(byBanda).sort((a, b) => b[1].length - a[1].length)[0];
 
 const statBoxStyle = {
@@ -153,7 +158,7 @@ export default function Shows() {
     const normalize = str => str.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
     const filteredBandas = bandas.filter(b => normalize(b).includes(normalize(bandaSearch)));
-    const filteredLocais = locais.filter(l => normalize(l).includes(normalize(localSearch)));
+    const filteredLocais = locais.filter(l => localNomes[l].some(nome => normalize(nome).includes(normalize(localSearch))));
 
     return (
         <Box sx={{ mt: '80px', px: { xs: 2, md: 4 }, pb: 6 }}>

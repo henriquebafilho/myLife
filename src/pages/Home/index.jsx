@@ -28,7 +28,7 @@ shows.forEach(show => {
 });
 const topBanda = Object.entries(bandaCount).sort((a, b) => b[1] - a[1])[0];
 
-const localAliases = { 'HSBC Arena': 'Farmasi Arena', 'Jeunesse Arena': 'Farmasi Arena', 'Teatro Odisseia': 'Agyto' };
+const localAliases = { 'HSBC Arena': 'Farmasi Arena', 'Jeunesse Arena': 'Farmasi Arena', 'Teatro Odisseia': 'Agyto', 'Allianz Parque': 'Nubank Parque' };
 const localCount = {};
 shows.forEach(show => {
     const key = localAliases[show.local] || show.local;
