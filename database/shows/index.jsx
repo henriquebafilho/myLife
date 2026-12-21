@@ -1168,6 +1168,25 @@ let shows = [
         data: "07/11/2026",
         local: "Suhai Music Hall"
     },
+    {
+        evento: "Reign in Blood 40th Anniversary",
+        bandas: [
+            "Slayer",
+            "Kreator",
+            "Korzus"
+        ],
+        data: "17/12/2026",
+        local: "Nubank Parque"
+    },
+    {
+        evento: "Dead Fish Especial de Natal",
+        bandas: [
+            "Dead Fish",
+            "Bayside Kings"
+        ],
+        data: "18/12/2026",
+        local: "Hangar 110"
+    },
 ];
 
 export default shows;
